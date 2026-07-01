@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinWise AI | Intelligent Loan Eligibility & Financial Advisory</title>
+  <meta name="description" content="FinWise AI is a BFSI-focused loan eligibility, credit analysis, EMI calculator, and financial advisory platform powered by AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="shell">
+    <section class="hero glass">
+      <div class="hero-copy">
+        <p class="eyebrow">FinWise AI</p>
+        <h1>Intelligent Loan Eligibility, Credit Analysis & Financial Advisory</h1>
+        <p class="lead">
+          A glassmorphism fintech demo that evaluates loan eligibility, analyzes credit scores,
+          calculates EMIs, and generates AI-powered financial tips in one seamless flow.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="demoButton">Load demo scenario</button>
+          <a class="secondary-btn" href="#workspace">Open calculator</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <strong>4</strong>
+            <span>core tools</span>
+          </div>
+          <div>
+            <strong>AI</strong>
+            <span>advisory layer</span>
+          </div>
+          <div>
+            <strong>Sheets</strong>
+            <span>secure persistence</span>
+          </div>
+        </div>
+      </div>
+      <aside class="hero-panel glass-soft">
+        <p class="panel-label">Presentation flow</p>
+        <ol>
+          <li>Salaried applicant enters income, score, and existing EMI.</li>
+          <li>System evaluates eligibility, EMI feasibility, and risk.</li>
+          <li>Claude AI generates practical financial recommendations.</li>
+          <li>Results are saved locally and can be synced to Google Sheets.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="features-grid">
+      <article class="feature-card glass-soft">
+        <span>01</span>
+        <h3>Loan Eligibility Checker</h3>
+        <p>Approves, rejects, or flags the applicant using salary, credit score, and existing EMI load.</p>
+      </article>
+      <article class="feature-card glass-soft">
+        <span>02</span>
+        <h3>Credit Score Analyzer</h3>
+        <p>Classifies credit strength from poor to excellent and suggests practical recovery steps.</p>
+      </article>
+      <article class="feature-card glass-soft">
+        <span>03</span>
+        <h3>EMI Calculator</h3>
+        <p>Calculates monthly EMI, total payment, and interest burden before a borrower commits.</p>
+      </article>
+      <article class="feature-card glass-soft">
+        <span>04</span>
+        <h3>AI Financial Tips</h3>
+        <p>Uses Claude AI when available, otherwise falls back to a deterministic advisory engine.</p>
+      </article>
+    </section>
+
+    <section id="workspace" class="workspace">
+      <div class="input-column glass">
+        <div class="section-heading">
+          <p class="eyebrow">Financial profile</p>
+          <h2>Run the assessment</h2>
+        </div>
+
+        <form id="analysisForm" class="form-grid">
+          <label>
+            Full name
+            <input type="text" id="name" placeholder="Rahul Sharma" value="Rahul Sharma" />
+          </label>
+          <label>
+            Age
+            <input type="number" id="age" placeholder="32" min="18" />
+          </label>
+          <label>
+            Monthly income (₹)
+            <input type="number" id="salary" placeholder="45000" min="0" step="0.01" required />
+          </label>
+          <label>
+            Credit score
+            <input type="number" id="creditScore" placeholder="730" min="300" max="900" required />
+          </label>
+          <label>
+            Existing EMI (₹)
+            <input type="number" id="existingEmi" placeholder="0" min="0" step="0.01" />
+          </label>
+          <label>
+            Requested loan (₹)
+            <input type="number" id="requestedLoan" placeholder="900000" min="0" step="0.01" />
+          </label>
+          <label>
+            Interest rate (%)
+            <input type="number" id="interestRate" placeholder="10.5" min="0" step="0.01" value="10.5" />
+          </label>
+          <label>
+            Tenure (months)
+            <input type="number" id="tenureMonths" placeholder="60" min="1" step="1" value="60" />
+          </label>
+
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Analyze profile</button>
+            <button class="ghost-btn" type="button" id="resetButton">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="scenario-column glass-soft">
+        <div class="section-heading">
+          <p class="eyebrow">HR demo scenarios</p>
+          <h2>One-click examples</h2>
+        </div>
+        <div class="scenario-list">
+          <button class="scenario-btn" data-scenario="1">
+            <strong>Scenario 1</strong>
+            <span>Salaried individual, ₹45,000 income, score 730, no EMI, approved for about ₹9,00,000.</span>
+          </button>
+          <button class="scenario-btn" data-scenario="2">
+            <strong>Scenario 2</strong>
+            <span>High-risk applicant, ₹22,000 income, score 620, ₹18,000 EMI, rejected.</span>
+          </button>
+          <button class="scenario-btn" data-scenario="3">
+            <strong>Scenario 3</strong>
+            <span>EMI planning for a ₹5,00,000 loan at 10.5% for 60 months.</span>
+          </button>
+          <button class="scenario-btn" data-scenario="4">
+            <strong>Scenario 4</strong>
+            <span>Credit improvement guidance for a score of 580.</span>
+          </button>
+        </div>
+        <div class="status-box" id="statusBox">
+          Enter a profile and click Analyze profile to generate results.
+        </div>
+      </div>
+    </section>
+
+    <section class="results-grid">
+      <article class="result-card glass-soft">
+        <div class="section-heading compact">
+          <p class="eyebrow">Loan Eligibility Checker</p>
+          <h2>Decision</h2>
+        </div>
+        <div id="loanResult" class="result-body empty">No analysis yet.</div>
+      </article>
+
+      <article class="result-card glass-soft">
+        <div class="section-heading compact">
+          <p class="eyebrow">Credit Score Analyzer</p>
+          <h2>Profile</h2>
+        </div>
+        <div id="creditResult" class="result-body empty">No analysis yet.</div>
+      </article>
+
+      <article class="result-card glass-soft">
+        <div class="section-heading compact">
+          <p class="eyebrow">EMI Calculator</p>
+          <h2>Repayment</h2>
+        </div>
+        <div id="emiResult" class="result-body empty">No analysis yet.</div>
+      </article>
+
+      <article class="result-card glass-soft">
+        <div class="section-heading compact">
+          <p class="eyebrow">AI Financial Tips</p>
+          <h2>Recommendations</h2>
+        </div>
+        <div id="tipsResult" class="result-body empty">No analysis yet.</div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
